@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudhook — Fishing the Sky Sea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <header id="hud">
+    <div class="brand">☁️ CLOUDHOOK</div>
+    <div class="pill" id="hud-coins">🪙 60</div>
+    <div class="pill" id="hud-score">Score 0</div>
+    <div class="pill" id="hud-spot">Dawn Shelf</div>
+    <div class="pill" id="hud-weather">☀ Calm</div>
+    <div class="pill" id="hud-clock">🌅 Dawn</div>
+    <div class="pill" id="hud-wind">Wind → 0.0</div>
+    <nav>
+      <button data-panel="shop">🛒 Tackle (B)</button>
+      <button data-panel="atlas">📖 Atlas (G)</button>
+      <button data-panel="quests">🧭 Quests (Q)</button>
+      <button data-panel="help">❓ Help (H)</button>
+    </nav>
+  </header>
+
+  <div id="baitbar"></div>
+  <div id="spotbar"></div>
+  <div id="toast"></div>
+  <div id="hint"></div>
+  <div id="botlog"></div>
+
+  <section id="panel" class="hidden">
+    <div id="panel-head"><h2 id="panel-title"></h2><button id="panel-close">✕ Close (Esc)</button></div>
+    <div id="panel-body"></div>
+  </section>
+
+  <section id="catchcard" class="hidden"></section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

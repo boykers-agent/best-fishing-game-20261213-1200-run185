@@ -1,0 +1,91 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #141c30; color: #f4f7ff;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex; align-items: center; justify-content: center; min-height: 100vh;
+}
+#stage { position: relative; width: min(1280px, 100vw); aspect-ratio: 16 / 9; }
+#game { width: 100%; height: 100%; display: block; border-radius: 10px; cursor: crosshair; }
+
+#hud {
+  position: absolute; top: 0; left: 0; right: 0; height: 48px;
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+  background: linear-gradient(180deg, rgba(10,16,34,.82), rgba(10,16,34,.55) 80%, transparent);
+  pointer-events: none; z-index: 5;
+}
+.brand { font-weight: 800; letter-spacing: 2px; font-size: 19px; text-shadow: 0 2px 8px #000; }
+.pill {
+  background: rgba(16,26,50,.78); border: 1px solid rgba(150,190,255,.35);
+  padding: 4px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+#hud nav { margin-left: auto; display: flex; gap: 6px; pointer-events: auto; }
+button {
+  background: rgba(28,44,80,.9); color: #eaf2ff; border: 1px solid rgba(150,190,255,.45);
+  border-radius: 8px; padding: 6px 12px; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+button:hover { background: rgba(52,80,140,.95); }
+button:disabled { opacity: .45; cursor: default; }
+
+#baitbar { position: absolute; left: 10px; bottom: 44px; display: flex; gap: 6px; z-index: 5; }
+#baitbar button.sel { background: #b8641e; border-color: #ffd9a0; }
+#spotbar { position: absolute; right: 10px; bottom: 86px; display: flex; gap: 6px; z-index: 5; }
+#spotbar button.sel { background: #1e6e8a; border-color: #a0e8ff; }
+
+#hint {
+  position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+  background: rgba(10,16,34,.72); padding: 5px 16px; border-radius: 999px;
+  font-size: 14.5px; font-weight: 600; white-space: nowrap; z-index: 5; pointer-events: none;
+}
+#toast {
+  position: absolute; left: 50%; top: 64px; transform: translateX(-50%);
+  font-size: 21px; font-weight: 800; text-shadow: 0 2px 10px #000;
+  opacity: 0; transition: opacity .25s; z-index: 6; pointer-events: none; text-align: center;
+}
+#botlog {
+  position: absolute; left: 10px; top: 56px; z-index: 6; font: 13px monospace;
+  background: rgba(0,0,0,.55); padding: 6px 10px; border-radius: 8px; display: none;
+  white-space: pre-line;
+}
+
+#panel {
+  position: absolute; inset: 56px 90px 56px; z-index: 10;
+  background: rgba(13,20,42,.96); border: 1.5px solid rgba(150,190,255,.5);
+  border-radius: 16px; padding: 18px 24px; overflow-y: auto;
+  box-shadow: 0 18px 60px rgba(0,0,0,.6);
+}
+#panel.hidden, #catchcard.hidden { display: none; }
+#panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+#panel-head h2 { font-size: 26px; letter-spacing: 1px; }
+#panel-body h3 { margin: 16px 0 8px; color: #ffd9a0; font-size: 18px; }
+#panel-body p { line-height: 1.5; margin: 6px 0; font-size: 15.5px; }
+.shoprow, .questrow {
+  display: flex; align-items: center; gap: 14px; padding: 9px 12px; margin: 6px 0;
+  background: rgba(40,60,110,.35); border: 1px solid rgba(150,190,255,.22); border-radius: 10px;
+}
+.shoprow .grow, .questrow .grow { flex: 1; }
+.shoprow b, .questrow b { font-size: 16px; }
+.shoprow small, .questrow small { display: block; color: #b9c9e8; font-size: 13.5px; margin-top: 2px; }
+.questrow.done { opacity: .55; }
+.atlasgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.atlascard {
+  background: rgba(40,60,110,.35); border: 1px solid rgba(150,190,255,.22);
+  border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.45;
+}
+.atlascard.unknown { opacity: .5; }
+.atlascard canvas { display: block; margin: 0 auto 4px; }
+kbd {
+  background: #26355c; border: 1px solid #5a76b8; border-bottom-width: 3px;
+  border-radius: 5px; padding: 1px 7px; font-family: inherit; font-size: 13.5px;
+}
+
+#catchcard {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 11; width: 420px; text-align: center; padding: 22px 26px;
+  background: rgba(13,20,42,.97); border: 2px solid #ffd9a0; border-radius: 18px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.65);
+}
+#catchcard h2 { font-size: 30px; margin: 4px 0; }
+#catchcard .rarity { font-weight: 800; letter-spacing: 2px; font-size: 14px; }
+#catchcard p { margin: 5px 0; font-size: 16px; }
+#catchcard canvas { display: block; margin: 6px auto; }
+#catchcard button { margin-top: 12px; font-size: 16px; padding: 9px 26px; background: #b8641e; }
